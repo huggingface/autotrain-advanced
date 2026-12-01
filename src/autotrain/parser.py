@@ -69,7 +69,7 @@ class AutoTrainConfigParser:
             else:
                 raise ValueError("Failed to retrieve YAML file.")
         else:
-            with open(self.config_path, "r") as f:
+            with open(self.config_path, "rb") as f:
                 self.config = yaml.safe_load(f)
 
         self.task_param_map = {
