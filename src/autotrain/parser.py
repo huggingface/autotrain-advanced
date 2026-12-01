@@ -197,9 +197,14 @@ class AutoTrainConfigParser:
         params["log"] = self.config["log"]
 
         if "hub" in self.config:
-            params["username"] = self.config["hub"]["username"]
-            params["token"] = self.config["hub"]["token"]
-            params["push_to_hub"] = self.config["hub"]["push_to_hub"]
+            hub = self.config["hub"]
+            params["push_to_hub"] = hub["push_to_hub"]
+            if params["push_to_hub"]:
+                params["username"] = hub["username"]
+                params["token"] = hub["token"]
+            else:
+                params["username"] = hub.get("username")
+                params["token"] = hub.get("token")
         else:
             params["username"] = None
             params["token"] = None
